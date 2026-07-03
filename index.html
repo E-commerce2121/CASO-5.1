@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastTrack Delivery — Caso 5.1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>FastTrack <span>Delivery</span></h1>
+        <p class="eyebrow">Caso 5.1 · Asignación automática de repartidor</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="resetBtn" class="btn-ghost" title="Vuelve la base de datos al estado inicial">↺ Reiniciar demo</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Cola de pedidos -->
+    <aside class="panel queue">
+      <h2 class="panel-title">Cola de pedidos</h2>
+      <div id="queueList" class="queue-list"></div>
+    </aside>
+
+    <!-- Ficha del pedido seleccionado -->
+    <section class="panel detail">
+      <h2 class="panel-title">Pedido seleccionado</h2>
+      <div id="pedidoCard" class="pedido-card"></div>
+      <div id="errorBanner" class="error-banner hidden"></div>
+    </section>
+
+    <!-- Radar de repartidores -->
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Radar de repartidores (radio 3 km)</h2>
+        <ul class="legend">
+          <li><span class="dot dot-amber"></span>Restaurante</li>
+          <li><span class="dot dot-green"></span>Disponible</li>
+          <li><span class="dot dot-gray"></span>Ocupado</li>
+          <li><span class="dot dot-red"></span>Desconectado</li>
+        </ul>
+      </div>
+      <div class="radar-wrap">
+        <svg id="radarSvg" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Repartidor</th>
+            <th>Estado</th>
+            <th>Vehículo</th>
+            <th>Distancia</th>
+          </tr>
+        </thead>
+        <tbody id="repTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Inspector técnico -->
+    <section class="panel inspector">
+      <div class="tabs">
+        <button class="tab active" data-tab="console">Consola backend</button>
+        <button class="tab" data-tab="request">Request JSON</button>
+        <button class="tab" data-tab="response">Response JSON</button>
+      </div>
+      <pre id="consolePane" class="pane active">// Los logs de validación, cálculo de Haversine
+// y escritura en la base de datos aparecerán aquí
+// al presionar "Asignar repartidor automáticamente".</pre>
+      <pre id="requestPane" class="pane">// JSON enviado por la UI a la capa de backend</pre>
+      <pre id="responsePane" class="pane">// JSON devuelto por la capa de backend</pre>
+    </section>
+
+  </main>
+</div>
+
+<!--
+  Orden de carga importante:
+  1. db.js      → funciones de base de datos (loadDB, saveDB, resetDB, seedDB)
+  2. backend.js → lógica de negocio (usa loadDB/saveDB, haversineKm, RADIO_MAXIMO_KM)
+  3. app.js     → interfaz de usuario (usa todo lo anterior)
+-->
+<script src="db.js"></script>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

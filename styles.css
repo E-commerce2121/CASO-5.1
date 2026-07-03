@@ -1,0 +1,147 @@
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#0A0D12; --surface:#11151C; --surface-2:#161B24; --border:#232A35;
+  --text:#E7ECF2; --text-dim:#8A93A3;
+  --green:#34F5A6; --blue:#3FB6FF; --amber:#FFC857; --purple:#9D7BFF; --red:#FF5C7A; --gray:#5B6577;
+  --radius:14px; --radius-sm:8px;
+  --font-display: -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+  --font-body: -apple-system, "Segoe UI", system-ui, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", Menlo, monospace;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{ background:var(--bg); color:var(--text); font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+.muted{ color:var(--text-dim); }
+button{ font-family:inherit; cursor:pointer; }
+button:focus-visible, .tab:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.app{ max-width:1440px; margin:0 auto; padding:24px; }
+.topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+.brand{ display:flex; align-items:center; gap:12px; }
+.brand-dot{ width:14px; height:14px; border-radius:50%; background:var(--green); box-shadow:0 0 16px var(--green); flex-shrink:0; }
+.brand h1{ font-family:var(--font-display); font-weight:800; font-size:22px; letter-spacing:-0.02em; margin:0; }
+.brand h1 span{ color:var(--blue); }
+.eyebrow{ margin:2px 0 0; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; color:var(--text-dim); text-transform:uppercase; }
+.topbar-actions{ display:flex; gap:8px; }
+.btn-ghost{ background:transparent; border:1px solid var(--border); color:var(--text-dim); padding:10px 16px; border-radius:var(--radius-sm); font-size:13px; font-weight:600; transition:border-color .15s,color .15s; }
+.btn-ghost:hover{ border-color:var(--blue); color:var(--blue); }
+
+.layout{ display:grid; grid-template-columns:240px minmax(300px,400px) 1fr; grid-template-rows:auto auto; gap:20px; align-items:start; }
+.queue{ grid-column:1; grid-row:1/3; }
+.detail{ grid-column:2; grid-row:1; }
+.inspector{ grid-column:2; grid-row:2; }
+.map-panel{ grid-column:3; grid-row:1/3; }
+@media (max-width:980px){
+  .layout{ grid-template-columns:1fr; }
+  .queue,.detail,.map-panel,.inspector{ grid-column:1; grid-row:auto; }
+}
+
+.panel{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; }
+.panel-title{ font-family:var(--font-display); font-weight:800; font-size:14px; margin:0 0 14px; color:var(--text); }
+.panel-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:6px; }
+.panel-head .panel-title{ margin:0; }
+
+/* ============================================================
+   COLA DE PEDIDOS
+   ============================================================ */
+.queue-list{ display:flex; flex-direction:column; gap:8px; }
+.queue-item{ border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; background:var(--surface-2); cursor:pointer; transition:border-color .15s; }
+.queue-item:hover{ border-color:var(--blue); }
+.queue-item.is-active{ border-color:var(--blue); box-shadow:0 0 0 1px var(--blue) inset; }
+.queue-item .qi-top{ display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+.queue-item .qi-restaurant{ font-size:13px; margin-top:4px; }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge{ display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:11px; letter-spacing:.02em; padding:4px 9px; border-radius:100px; border:1px solid transparent; text-transform:uppercase; }
+.badge::before{ content:''; width:6px; height:6px; border-radius:50%; }
+.badge-amber{ color:var(--amber); background:rgba(255,200,87,.1); border-color:rgba(255,200,87,.3); } .badge-amber::before{ background:var(--amber); }
+.badge-blue{ color:var(--blue); background:rgba(63,182,255,.1); border-color:rgba(63,182,255,.3); } .badge-blue::before{ background:var(--blue); }
+.badge-green{ color:var(--green); background:rgba(52,245,166,.1); border-color:rgba(52,245,166,.3); } .badge-green::before{ background:var(--green); }
+.badge-gray{ color:var(--gray); background:rgba(91,101,119,.15); border-color:rgba(91,101,119,.3); } .badge-gray::before{ background:var(--gray); }
+.badge-red{ color:var(--red); background:rgba(255,92,122,.1); border-color:rgba(255,92,122,.3); } .badge-red::before{ background:var(--red); }
+
+/* ============================================================
+   FICHA DEL PEDIDO
+   ============================================================ */
+.pedido-card .pc-id{ font-family:var(--font-display); font-weight:800; font-size:32px; line-height:1; margin:8px 0 2px; }
+.pedido-card .pc-id span{ font-size:14px; color:var(--text-dim); font-family:var(--font-mono); font-weight:500; }
+.pedido-card .pc-restaurant{ font-size:14px; color:var(--text-dim); margin:0 0 14px; }
+.pc-row{ display:flex; justify-content:space-between; font-size:13px; padding:8px 0; border-top:1px solid var(--border); }
+.pc-row:first-of-type{ border-top:none; }
+.pc-row .pc-label{ color:var(--text-dim); }
+.pc-row .pc-value{ font-family:var(--font-mono); }
+.btn-assign{ width:100%; margin-top:16px; padding:14px 16px; background:var(--blue); color:#04101A; border:none; border-radius:var(--radius-sm); font-weight:700; font-size:14px; transition:transform .1s,box-shadow .15s,opacity .15s; }
+.btn-assign:hover:not(:disabled){ box-shadow:0 0 24px rgba(63,182,255,.45); }
+.btn-assign:active:not(:disabled){ transform:scale(.99); }
+.btn-assign:disabled{ opacity:.6; cursor:progress; }
+.assigned-card{ margin-top:16px; display:flex; align-items:center; gap:12px; border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; background:var(--surface-2); }
+.avatar{ width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:14px; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#04101A; flex-shrink:0; }
+.assigned-card .ac-name{ font-weight:700; font-size:14px; }
+.assigned-card .ac-meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-dim); }
+.error-banner{ margin-top:14px; border:1px solid rgba(255,92,122,.4); background:rgba(255,92,122,.08); color:var(--red); border-radius:var(--radius-sm); padding:12px 14px; font-size:13px; font-family:var(--font-mono); }
+.error-banner.hidden{ display:none; }
+
+/* ============================================================
+   RADAR (SVG propio, sin dependencias)
+   ============================================================ */
+.radar-wrap{ position:relative; border:1px solid var(--border); border-radius:var(--radius-sm); background:radial-gradient(circle at 50% 50%, #0D1119 0%, #090B10 70%); margin-bottom:14px; overflow:hidden; }
+.radar-wrap svg{ display:block; width:100%; height:auto; }
+.radar-ring{ fill:none; stroke:#1E2530; stroke-width:1; }
+.radar-ring.threshold{ stroke:var(--purple); stroke-dasharray:5 6; opacity:.85; }
+.radar-axis{ stroke:#1A202B; stroke-width:1; }
+.radar-sweep{ transform-origin:center; animation:sweep 5s linear infinite; opacity:.35; }
+@keyframes sweep{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+.radar-scanpulse{ fill:none; stroke:var(--green); stroke-width:2; opacity:0; transform-origin:center; }
+.radar-scanpulse.go{ animation:scanpulse 1.1s ease-out; }
+@keyframes scanpulse{ 0%{ r:6; opacity:.9; stroke-width:3; } 100%{ r:240; opacity:0; stroke-width:1; } }
+
+.blip{ stroke:var(--bg); stroke-width:2; }
+.blip.disponible{ fill:var(--green); }
+.blip.ocupado{ fill:var(--gray); }
+.blip.desconectado{ fill:var(--red); opacity:.7; }
+.blip.chosen{ fill:var(--blue); filter:drop-shadow(0 0 6px var(--blue)); }
+.blip.in-range{ animation:pulse 1.1s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{ filter:drop-shadow(0 0 0px var(--green)); } 50%{ filter:drop-shadow(0 0 8px var(--green)); } }
+
+.blip-label{ font-family:var(--font-mono); font-size:9px; fill:var(--text-dim); }
+.restaurant-icon{ fill:var(--amber); stroke:var(--bg); stroke-width:2; filter:drop-shadow(0 0 6px var(--amber)); }
+.choice-line{ stroke:var(--blue); stroke-width:2; stroke-dasharray:0; opacity:0; transition:opacity .3s; }
+.choice-line.show{ opacity:.9; }
+.choice-label{ font-family:var(--font-mono); font-size:11px; fill:var(--blue); }
+.choice-label-bg{ fill:rgba(10,13,18,.85); stroke:var(--blue); stroke-width:1; rx:4; }
+
+.legend{ display:flex; gap:14px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+.legend li{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-dim); font-family:var(--font-mono); }
+.legend .dot{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+.dot-amber{ background:var(--amber); } .dot-green{ background:var(--green); } .dot-gray{ background:var(--gray); } .dot-red{ background:var(--red); }
+
+@media (prefers-reduced-motion: reduce){ .radar-sweep{ animation:none; } .blip.in-range{ animation:none; } }
+
+/* ============================================================
+   TABLA
+   ============================================================ */
+.rep-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.rep-table th{ text-align:left; font-family:var(--font-mono); font-size:11px; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--border); padding:8px 6px; }
+.rep-table td{ padding:9px 6px; border-bottom:1px solid var(--border); font-family:var(--font-mono); }
+.rep-table tr:last-child td{ border-bottom:none; }
+.rep-table tr.row-chosen{ background:rgba(63,182,255,.07); }
+
+/* ============================================================
+   INSPECTOR
+   ============================================================ */
+.tabs{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.tab{ background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim); font-size:12px; padding:8px 12px; border-radius:var(--radius-sm); font-weight:600; }
+.tab.active{ color:var(--text); border-color:var(--blue); }
+.pane{ display:none; margin:0; font-family:var(--font-mono); font-size:12px; line-height:1.6; color:var(--text-dim); white-space:pre-wrap; word-break:break-word; max-height:220px; overflow-y:auto; }
+.pane.active{ display:block; }
+.pane .log-ok{ color:var(--green); } .pane .log-err{ color:var(--red); }
+.pane .log-line{ display:block; opacity:0; animation:fadeIn .25s forwards; }
+@keyframes fadeIn{ to{ opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .pane .log-line{ animation:none; opacity:1; } }
